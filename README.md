@@ -48,6 +48,30 @@ F1-F9 九个原生家族，各一张经典成图。点家族编号看原图。
 <a href="./gallery/README.md">全部原图</a>
 </p>
 
+F10-F14 五套独立媒介，各一张实测成图。点家族编号看原图。
+
+![F10-F14 五套独立媒介成图：皮影偶戏、剪纸纸艺、釉面器物、纸本档案、美术片媒介](./assets/readme/f10-f14-grid.png)
+
+<p align="center">
+<a href="./gallery/f10-papercut.jpg">F10 染色剪纸</a> ·
+<a href="./gallery/f11-puppetry.jpg">F11 皮影戏台</a> ·
+<a href="./gallery/f12-glaze.jpg">F12 青花釉面</a> ·
+<a href="./gallery/f13-archive.jpg">F13 物证档案卡</a> ·
+<a href="./gallery/f14-animation.jpg">F14 赛璐璐原创</a>
+</p>
+
+风格跨度精选（v1.2.0 实测）：概念海报、文人水墨、暗黑电影、器物静物与现代欧普线描。
+
+![风格跨度精选成图：概念海报破晓、文人水墨、黑暗行者、器物禅意、欧普线描](./assets/readme/highlights-grid.png)
+
+<p align="center">
+<a href="./gallery/more/f8-poxiao.jpg">破晓</a> ·
+<a href="./gallery/more/f1-wenren-tea.jpg">小雪夜温茶</a> ·
+<a href="./gallery/more/f6-duxing.jpg">独行</a> ·
+<a href="./gallery/more/f7-celadon.jpg">器物禅意</a> ·
+<a href="./gallery/more/f2-op-tiger.jpg">欧普白虎</a>
+</p>
+
 9大家族之外，我还有这些成图。下方可查看原图。
 
 ![更多成图：八仙、皮影戏、青花瓷、平安喜乐、文人水墨、简历、魅力女郎、天宫、欧普貔貅](./assets/readme/more-grid.png)
@@ -151,6 +175,20 @@ npx skills add taxueseek/taxue-creative-style
 - `memory/user-preferences.md` 只记偏好，不记出图内容，不提交
 - 版本归档、素材索引留在本地，不随技能分发
 - 仓库已忽略 `memory/` 和测试文件
+
+## v1.2.0 更新了什么
+
+相对 v1.03 的增量，大白话版（自本版起统一为标准三段式版本号）：
+
+**五个高频专项能力直接内置合一。** 图片反推（截图转两套提示词）、甲方黑话中译中（「五彩斑斓的黑」翻译成可画指令）、民国漫画与老上海版式、个人 IP 卡通形象配图、万象七轴一图多变体，过去要跳转外部子技能，现在全部收编进 `references/` 按需加载，装这一个技能即可直接调用。
+
+**新增成图读回机械核对与三态分离。** 新增 `references/readback-check.md` 与 `scripts/readback_check.py`，出图后自动校验画幅唯一性、色数预算、元素上限与指定文字提取，把「提示词过关」「出图验收通过」「仅草稿」三种状态彻底拆开记录，避免口头放行。
+
+**新增状态连续性语法（静帧与视频通用）。** 新增 `references/state-continuity.md`，含动作、交互与因果关系的画面强制写清起始态、过程与终态（静帧切在可诊断瞬间），交互动作按接触顺序落笔，同一主体全程同一称呼。
+
+**工程校验与设计词典升级。** 新增统一高速检查引擎 `scripts/taxue_check.py`（一条命令跑完仓库一致性与 5 套 `evals/` 回归）、结构化设计词典 `references/design-system/*.json`，零第三方依赖。
+
+**补齐 F10–F14 与风格跨度实测拼图。** 公开介绍页补上过去缺失的 F10–F14 五套独立媒介成图拼图（染色剪纸、皮影戏台、青花釉面、物证档案卡、赛璐璐原创）及 5 张风格跨度精选拼图（破晓、小雪夜温茶、独行、器物禅意、欧普白虎），全部原图同步收入 `gallery/`。
 
 ## v1.03 更新了什么
 

@@ -9,7 +9,7 @@
 第一性原理：风格 = 媒介 × 构图 × 色板 × 情绪 × 工艺约束。一张风格卡必须能独自回答这五个变量；两个模板若不能共用同一套禁忌，就不是同一个家族。
 因此必须按视觉语法注册风格卡，而不是按题材往 9 个抽屉里塞。
 
-非目标：不把 `taxue-artist` 的正宗门类还原、`taxue-solar-polaroid` 的完整节气推演、`brand-hand-drawn` 的品牌纯度、`chinese-art-animation-prompt-system` 的动画工艺全书复制进来。本库只收**踏雪化、可单段执行**的风格卡。
+非目标：不把正宗门类还原（已独立收敛至内置 `references/artist-mode.md` 与 `references/artist-library/`）、`taxue-solar-polaroid` 的完整节气推演、`brand-hand-drawn` 的品牌纯度、`chinese-art-animation-prompt-system` 的动画工艺全书混写进 F1–F14 踏雪家族。F1–F14 家族只收**踏雪化、可单段执行**的风格卡。
 
 ## 二、独立判定（量化，MECE）
 
@@ -57,7 +57,7 @@
 1. 用上一节四问打分，写入本文件「判定记录」。
 2. 新建 `style-library/F{n}-{slug}.md`：家族量化 + 风格卡片 + 变体索引 + 每变体（Best for / 模板 / 量化 / 槽位）。
 3. 旧变体**不搬家号**。新语法用新代号。旧混卡（如 F5-M1）保留，路由时改走新家族。
-4. 三处同步：家族文件、SKILL §1 速查表、verification-ledger。标题里的「N 家族 / M 变体」按实际计数，禁止写死 9 或 61。
+4. 四处同步：家族文件、SKILL §1 速查表、verification-ledger 变体级、verification-ledger 样本级状态。标题里的「N 家族 / M 变体」按实际计数，禁止写死 9 或 61。
 5. `python3 scripts/consistency-check.py` 必须 OK。
 6. 主题路由：在 `theme-router.md` 给该语法至少 2 个主题对照，证明能跨题材。
 

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "_purpose": "出图后机械核对（readback_check.py）回归。每条用例写期望 fail 规则集与 manual 规则集，脚本逐项比对；rb01/rb04/rb06/rb08 必须零 fail，rb02/rb03/rb05 必须命中且只命中目标规则。",
+  "cases": [
+    {
+      "id": "rb01",
+      "name": "正例：单画幅 + 3 HEX + 指定文字 + 元素上限",
+      "prompt": "一张 3:4 竖版海报，主色 #2C2C2C、#F5F0E8、#C3272B，画面里只有「平安喜乐」四个字，不超过 4 件元素。\n主题：平安喜乐\n",
+      "expect_fail": [],
+      "expect_manual": ["COUNT", "TEXT"]
+    },
+    {
+      "id": "rb02",
+      "name": "反例：正文出现两个画幅比例",
+      "prompt": "一张 3:4 竖版海报，输出按 16:9 裁切。\n主题：城市\n",
+      "expect_fail": ["RATIO"],
+      "expect_manual": []
+    },
+    {
+      "id": "rb03",
+      "name": "反例：HEX 色值 5 个且无例外标注",
+      "prompt": "主色 #2C2C2C、#F5F0E8、#C3272B、#4A5F7F、#7C9D96，3:4 竖版。\n主题：器物\n",
+      "expect_fail": ["COLOR"],
+      "expect_manual": []
+    },
+    {
+      "id": "rb04",
+      "name": "正例：5 HEX 带 geometric-monument 例外标注",
+      "prompt": "主色 #2C2C2C、#F5F0E8、#C3272B、#4A5F7F、#7C9D96（geometric-monument 定稿例外 ≤5 色），3:4 竖版。\n主题：纪念碑\n",
+      "expect_fail": [],
+      "expect_manual": []
+    },
+    {
+      "id": "rb05",
+      "name": "反例：正文出现内部术语「踏雪留白」",
+      "prompt": "踏雪留白，宣纸底，主体居中。\n主题：水墨猫\n",
+      "expect_fail": ["JARGON"],
+      "expect_manual": []
+    },
+    {
+      "id": "rb06",
+      "name": "正例：交付合同「建议比例」行不计入正文画幅",
+      "prompt": "建议比例：16:9\n一张 3:4 竖版海报，主体居中。\n主题：城市卡\n",
+      "expect_fail": [],
+      "expect_manual": []
+    },
+    {
+      "id": "rb07",
+      "name": "正例：元素上限 + 指定文字均转人工核对",
+      "prompt": "一张 1:1 方图，画面里只有「福」字，一共 3 件元素。\n主题：福\n",
+      "expect_fail": [],
+      "expect_manual": ["COUNT", "TEXT"]
+    },
+    {
+      "id": "rb08",
+      "name": "正例：无比例、无 HEX、无文字声明",
+      "prompt": "主体居中，留白充足。\n主题：静物\n",
+      "expect_fail": [],
+      "expect_manual": []
+    }
+  ]
+}

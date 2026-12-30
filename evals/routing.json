@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "_purpose": "主题路由黄金回归。每条用例写「主题 → 应选变体 / 不能选的变体」，由 test_theme_router.py 从 references/theme-router.md（九类主题表 + 点名速查 + 主题对照）与 SKILL.md（子技能路由）解析出推荐集与禁区后逐条比对。改路由表后能看到具体影响了哪几条。反例单独放在 anti_patterns。",
+  "_fields": {
+    "theme": "用户主题原话（用于关键词命中）",
+    "category": "九类主题之一；点名速查 / 技法包 / 子技能兜底可省（由关键词命中）",
+    "expect": "必须出现在推荐集里的变体代号或参考文件",
+    "not_recommend": "不得出现在推荐集里的变体代号",
+    "must_avoid": "必须出现在「不要选」里的变体代号",
+    "subskill": "子技能兜底用例：该子技能名必须出现在 SKILL.md 子技能路由里"
+  },
+  "cases": [
+    { "id": "r01", "theme": "平安喜乐", "category": "符号文字", "expect": ["F8-V8"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r02", "theme": "台风过境", "category": "节气物候", "expect": ["F13-AR"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r03", "theme": "马年", "category": "生肖民俗", "expect": ["F10-ST", "F5-M2"], "not_recommend": [], "must_avoid": ["F5-M1"] },
+    { "id": "r04", "theme": "白蛇", "category": "神话戏文", "expect": ["F14-SM", "F11-PY"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r05", "theme": "重庆", "category": "城市地标", "expect": ["F3-LC"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r06", "theme": "青花茶盏", "category": "器物工艺", "expect": ["F12-QH", "F7-QW"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r07", "theme": "一把旧钥匙", "category": "日常治愈", "expect": ["F4-G", "F4-K", "F1-Q"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r08", "theme": "仕女闲立", "category": "人物形象", "expect": ["F5-YL"], "not_recommend": ["F8", "F3"], "must_avoid": ["F8", "F3"] },
+    { "id": "r09", "theme": "老照片", "category": "旧照改造", "expect": ["F9"], "not_recommend": ["F1", "F2"], "must_avoid": ["F1", "F2"] },
+
+    { "id": "r10", "theme": "皮影", "expect": ["F11-PY"], "not_recommend": ["F5-M1"], "must_avoid": ["F5-M1"] },
+    { "id": "r11", "theme": "窗花", "expect": ["F10-WH"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r12", "theme": "雅士", "expect": ["F1-YS"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r13", "theme": "背影", "expect": ["F1-BY"], "not_recommend": ["F1-P"], "must_avoid": [] },
+    { "id": "r14", "theme": "倚栏", "expect": ["F5-YL"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r15", "theme": "外滩时装", "expect": ["F7-ED"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r16", "theme": "二十岁", "keywords": ["人生隐喻"], "expect": ["F8-V8", "F2-B", "F2-H"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+    { "id": "r17", "theme": "器物组字", "expect": ["F12-BX"], "not_recommend": ["F5-M1"], "must_avoid": [] },
+
+    { "id": "r18", "theme": "错视", "expect": ["visual-deception.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r19", "theme": "钢印", "expect": ["pressed-relief.md"], "not_recommend": [], "must_avoid": [] },
+
+    { "id": "r20", "theme": "个人IP", "expect": ["ip-illustration.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r21", "theme": "民国漫画", "expect": ["minguo-comic.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r22", "theme": "年画缩样", "subskill": "taxue-printworks", "archived_extension": true, "expect": ["taxue-printworks"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r23", "theme": "媒介头像", "subskill": "taxue-avatar-studio", "archived_extension": true, "expect": ["taxue-avatar-studio"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r24", "theme": "五彩斑斓的黑", "expect": ["client-jargon.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r25", "theme": "一张图多风格", "expect": ["variant-matrix.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r26", "theme": "反推提示词", "expect": ["image-reverse.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r27", "theme": "设计系统提示词", "subskill": "taxue-prompt-compiler", "expect": ["taxue-prompt-compiler"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r28", "theme": "静帧转视频", "subskill": "taxue-photo-studio", "archived_extension": true, "expect": ["taxue-photo-studio"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r29", "theme": "国画", "expect": ["artist-mode.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r30", "theme": "节气全书", "subskill": "taxue-solar-polaroid", "archived_extension": true, "expect": ["taxue-solar-polaroid"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r31", "theme": "胶印封面", "expect": ["print-mode.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r32", "theme": "可粘贴提示词", "subskill": "taxue-prompt-compiler", "expect": ["taxue-prompt-compiler"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r33", "theme": "Riso 双色印刷", "expect": ["print-mode.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r34", "theme": "专色版画封面", "expect": ["print-mode.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r35", "theme": "敦煌壁画", "expect": ["artist-mode.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r36", "theme": "浮世绘", "expect": ["artist-mode.md"], "not_recommend": [], "must_avoid": [] },
+    { "id": "r37", "theme": "老商标", "expect": ["artist-mode.md"], "not_recommend": [], "must_avoid": [] }
+  ],
+  "anti_patterns": [
+    { "id": "a01", "name": "点名皮影不得走 F5-M1", "theme": "皮影", "forbid_variant": "F5-M1" },
+    { "id": "a02", "name": "未点名不得默认实验 / 测试中变体", "forbid_variants_source": "SKILL §1 速查表状态列 ⚠️/🔶" }
+  ]
+}
